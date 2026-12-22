@@ -98,7 +98,6 @@ if [ ! -f "$PREFIX/lib/libportaudio.a" ]; then
         "portaudio-${portaudio}.tar.gz" "$portaudio_sha256"
     rm -rf portaudio && mkdir portaudio
     tar --no-same-owner -xzf "portaudio-${portaudio}.tar.gz" -C portaudio --strip-components=1
-    patch -d portaudio -p1 < "$DIST/patches/portaudio_pulseaudio_optional.patch"
 
     cmake -S portaudio -B portaudio/build $cmake_args \
         -DPA_BUILD_SHARED_LIBS=OFF -DPA_BUILD_TESTS=OFF \
